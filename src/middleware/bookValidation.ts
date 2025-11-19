@@ -11,7 +11,7 @@ const createBookSchema = Joi.object({
 
 /** create schema for updating booking status */
 const updateBookStatusSchema = Joi.object({
-  status: Joi.string().valid("PENDING", "ACCEPT", "REJECT").required(),
+  status: Joi.string().valid("pending", "accept", "reject").required(),
   user: Joi.optional(),
 })
 

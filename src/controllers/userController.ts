@@ -3,6 +3,8 @@ import { PrismaClient } from "@prisma/client"
 import md5 from "md5"
 import { sign } from "jsonwebtoken"
 import { SECRET } from "../global"
+import fs from "fs"
+import path from "path"
 
 const prisma = new PrismaClient({ errorFormat: "pretty" })
 
@@ -30,7 +32,7 @@ export const registerUser = async (request: Request, response: Response) => {
         email,
         password: md5(password),
         phone,
-        role: role || "SOCIETY",
+        role: role || "society",
         profile_picture,
       },
       select: {
@@ -63,13 +65,13 @@ export const registerOwner = async (request: Request, response: Response) => {
 
     // Check if email already exists
     const existingUser = await prisma.user.findUnique({
-      where: { email },
+      where: { email, name },
     })
 
     if (existingUser) {
       return response.status(400).json({
         status: false,
-        message: "Email already registered",
+        message: "Name or Email already registered",
       })
     }
 
@@ -79,7 +81,7 @@ export const registerOwner = async (request: Request, response: Response) => {
         email,
         password: md5(password),
         phone,
-        role: role || "OWNER",
+        role: role || "owner",
         profile_picture,
       },
       select: {
@@ -269,6 +271,50 @@ export const getUserProfile = async (request: Request, response: Response) => {
     return response.status(400).json({
       status: false,
       message: `Error: ${error}`,
+    })
+  }
+}
+
+
+export const deleteUser = async (request: Request, response: Response) => {
+  try {
+    const { id } = request.params
+    const userId = Number(id)
+
+    // Check if user exists
+    const user = await prisma.user.findUnique({
+      where: { id: userId },
+    })
+
+    if (!user) {
+      return response.status(404).json({
+        status: false,
+        message: "User not found",
+      })
+    }
+
+    // Delete profile picture if exists
+    if (user.profile_picture) {
+      const filePath = path.join(process.cwd(), "public", user.profile_picture)
+      if (fs.existsSync(filePath)) {
+        fs.unlinkSync(filePath)
+      }
+    }
+
+    // Delete user (cascade delete will handle related records)
+    await prisma.user.delete({
+      where: { id: userId },
+    })
+
+    return response.status(200).json({
+      status: true,
+      message: "User deleted successfully",
+    })
+  } catch (error) {
+    const errorMessage = error instanceof Error ? error.message : String(error)
+    return response.status(500).json({
+      status: false,
+      message: `Failed to delete user: ${errorMessage}`,
     })
   }
 }

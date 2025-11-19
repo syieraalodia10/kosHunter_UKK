@@ -1,5 +1,5 @@
 import express from "express"
-import { getAllKos, createKos, updateKos, deleteKos, getKosById } from "../controllers/kosController"
+import { getAllKos, createKos, updateKos, deleteKos, getKosById, getKosByGender } from "../controllers/kosController"
 import { verifyCreateKos, verifyUpdateKos } from "../middleware/kosValidation"
 import { verifyRole, verifyToken } from "../middleware/authorization"
 import uploadFile from "../middleware/kosUpload"
@@ -12,13 +12,15 @@ const app = express()
 app.use(express.json())
 
 // Society dan Owner dapat melihat daftar kos
-app.get(`/`, [verifyToken, verifyRole(["OWNER", "SOCIETY"])], getAllKos)
-app.get(`/:id`, [verifyToken, verifyRole(["OWNER", "SOCIETY"])], getKosById)
+app.get(`/`, [verifyToken, verifyRole(["owner", "society"])], getAllKos)
+app.get(`/:id`, [verifyToken, verifyRole(["owner", "society"])], getKosById)
 
 // Hanya Owner yang dapat membuat, update, dan delete kos
-app.post(`/create`, [verifyToken, verifyRole(["OWNER"]), uploadFile.single("kos_picture"), verifyCreateKos], createKos)
-app.put(`/update/:id`, [verifyToken, verifyRole(["OWNER"]), uploadFile.single("kos_picture"), verifyUpdateKos], updateKos)
-app.delete(`/delete/:id`, [verifyToken, verifyRole(["OWNER"])], deleteKos)
+app.post(`/create`, [verifyToken, verifyRole(["owner"]), uploadFile.single("kos_picture"), verifyCreateKos], createKos)
+app.put(`/update/:id`, [verifyToken, verifyRole(["owner"]), uploadFile.single("kos_picture"), verifyUpdateKos], updateKos)
+app.delete(`/delete/:id`, [verifyToken, verifyRole(["owner"])], deleteKos)
+app.post(`/gender`, [verifyToken], getKosByGender)
+
 
 
 
@@ -28,7 +30,7 @@ app.delete(`/delete/:id`, [verifyToken, verifyRole(["OWNER"])], deleteKos)
  *   post:
  *     summary: Add image to kos (owner only)
  */
-app.post("/image/:kos_id", [verifyToken, verifyRole(["OWNER"]), uploadKosFile.single("file")], addKosImage)
+app.post("/image/:kos_id", [verifyToken, verifyRole(["owner"]), uploadKosFile.single("file")], addKosImage)
 
 /**
  * @swagger
@@ -36,6 +38,6 @@ app.post("/image/:kos_id", [verifyToken, verifyRole(["OWNER"]), uploadKosFile.si
  *   delete:
  *     summary: Delete kos image (owner only)
  */
-app.delete("/delete_image/:id", [verifyToken, verifyRole(["OWNER"])], deleteKosImage)
+app.delete("/delete_image/:id", [verifyToken, verifyRole(["owner"])], deleteKosImage)
 
 export default app

@@ -3,10 +3,10 @@ import Joi from "joi"
 
 /** create schema when add new user's data, all of fields have to be required */
 const addDataSchema = Joi.object({
-  name: Joi.string().required(),
+  name: Joi.string().max(7).required(),
   email: Joi.string().email().required(),
   password: Joi.string().min(3).alphanum().required(),
-  phone: Joi.string().min(10).required(),
+  phone: Joi.number().min(10).required(),
   role: Joi.string().valid("OWNER", "SOCIETY", "ADMIN").optional(),
   profile_picture: Joi.allow().optional(),
   user: Joi.optional(),

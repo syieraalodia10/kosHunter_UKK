@@ -6,7 +6,7 @@ const createKosSchema = Joi.object({
   name: Joi.string().required(),
   address: Joi.string().required(),
   price_per_month: Joi.number().positive().required(),
-  gender: Joi.string().valid("MALE", "FEMALE", "ALL").optional(),
+  gender: Joi.string().valid("male", "female", "all").optional(),
   user: Joi.optional(),
 })
 

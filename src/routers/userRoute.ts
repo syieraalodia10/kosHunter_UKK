@@ -1,5 +1,5 @@
 import express from "express"
-import { registerUser, loginUser, updateUserProfile, getUserProfile, registerOwner } from "../controllers/userController"
+import { registerUser, loginUser, updateUserProfile, getUserProfile, registerOwner, deleteUser } from "../controllers/userController"
 import { verifyToken } from "../middleware/authorization"
 import { verifyAddUser, verifyEditUser, verifyAuthentication } from "../middleware/userValidation"
 import uploadFile from "../middleware/userUpload"
@@ -43,8 +43,16 @@ app.get("/profile", [verifyToken], getUserProfile)
  * @swagger
  * /users/profile/{id}:
  *   put:
- *     summary: Update user profile (owner only)
+ *     summary: Update user profile 
  */
 app.put("/profile/:id", [verifyToken, verifyEditUser, uploadFile.single("profile_picture")], updateUserProfile)
+
+/**
+ * @swagger
+ * /users/delete/{id}:
+ *   put:
+ *     summary: delete user profile 
+ */
+app.delete("/delete/:id", [verifyToken], deleteUser)
 
 export default app

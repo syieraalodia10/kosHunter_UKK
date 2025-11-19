@@ -20,7 +20,7 @@ app.get("/:kos_id", getKosReviews)
  *   post:
  *     summary: Add review (society only)
  */
-app.post("/:kos_id", [verifyToken, verifyRole(["SOCIETY"]),verifyAddReview], addReview)
+app.post("/:kos_id", [verifyToken, verifyRole(["society"]),verifyAddReview], addReview)
 
 /**
  * @swagger
@@ -28,7 +28,7 @@ app.post("/:kos_id", [verifyToken, verifyRole(["SOCIETY"]),verifyAddReview], add
  *   put:
  *     summary: Reply to review (owner only)
  */
-app.put("/:id/reply", [verifyToken, verifyRole(["OWNER"]),verifyReplyReview], replyReview)
+app.put("/:id/reply", [verifyToken, verifyRole(["owner"]),verifyReplyReview], replyReview)
 
 /**
  * @swagger

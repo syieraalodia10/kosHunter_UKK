@@ -25,7 +25,7 @@ app.get("/:kos_id", getKosFacilities)
  *   post:
  *     summary: Add facility to kos (owner only)
  */
-app.post("/:kos_id", [verifyToken, verifyRole(["OWNER"]), verifyCreateFacility], addKosFacility)
+app.post("/:kos_id", [verifyToken, verifyRole(["owner"]), verifyCreateFacility], addKosFacility)
 
 /**
  * @swagger
@@ -33,7 +33,7 @@ app.post("/:kos_id", [verifyToken, verifyRole(["OWNER"]), verifyCreateFacility],
  *   put:
  *     summary: Update facility (owner only)
  */
-app.put("/:id", [verifyToken, verifyRole(["OWNER"]), verifyUpdateFacility], updateKosFacility)
+app.put("/:id", [verifyToken, verifyRole(["owner"]), verifyUpdateFacility], updateKosFacility)
 
 /**
  * @swagger
@@ -41,6 +41,7 @@ app.put("/:id", [verifyToken, verifyRole(["OWNER"]), verifyUpdateFacility], upda
  *   delete:
  *     summary: Delete facility (owner only)
  */
-app.delete("/delete/:id", [verifyToken, verifyRole(["OWNER"])], deleteKosFacility)
+app.delete("/delete/:id", [verifyToken, verifyRole(["owner"])], deleteKosFacility)
+
 
 export default app

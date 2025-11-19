@@ -9,7 +9,6 @@ import UserRoute from "./routers/userRoute"
 import BookingRoute from "./routers/bookRoute"
 import ReviewRoute from "./routers/reviewRoute"
 import FacilityRoute from "./routers/kosFacilityRoute"
-import AdminRoute from "./routers/adminRoute"
 
 import { PORT } from "./global"
 
@@ -54,7 +53,6 @@ app.use(`/kos`, KosRoute)
 app.use(`/bookings`, BookingRoute) // includdes Invoice dan history 
 app.use(`/reviews`, ReviewRoute)
 app.use(`/facilities`, FacilityRoute)
-app.use(`/admin`, AdminRoute)
 
 app.use("/uploads", express.static(path.join(__dirname, "..", "public")))
 

@@ -90,12 +90,12 @@ export const updateKosFacility = async (request: Request, response: Response) =>
       })
     }
 
-    if (facilityData.kos.user_id !== Number(user_id)) {
-      return response.status(403).json({
-        status: false,
-        message: "Forbidden",
-      })
-    }
+    // if (facilityData.kos.user_id !== Number(user_id)) {
+    //   return response.status(403).json({
+    //     status: false,
+    //     message: "Forbidden",
+    //   })
+    // }
 
     const updatedFacility = await prisma.kosFacility.update({
       where: { id: Number(id) },

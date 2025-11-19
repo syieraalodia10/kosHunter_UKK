@@ -274,3 +274,98 @@ export const getOwnerKos = async (request: Request, response: Response) => {
     })
   }
 }
+
+// Get kos by specific gender with detailed filtering
+export const getKosByGender = async (request: Request, response: Response) => {
+  try {
+    const { gender, minPrice, maxPrice, page = 1, limit = 10 } = request.body
+
+    if (!gender) {
+      return response.status(400).json({
+        status: false,
+        message: "Gender parameter is required in body (male, female, or all)",
+      })
+    }
+
+    const validGenders = ["male", "female", "all"]
+    const genderParam = gender.toString().toLowerCase()
+
+    if (!validGenders.includes(genderParam)) {
+      return response.status(400).json({
+        status: false,
+        message: "Invalid gender. Must be male, female, or all",
+      })
+    }
+
+    const pageNum = Math.max(1, Number(page))
+    const limitNum = Math.min(100, Math.max(1, Number(limit)))
+    const skip = (pageNum - 1) * limitNum
+
+    const where: any = {
+      gender: genderParam,
+    }
+
+    // Add price filtering if provided
+    if (minPrice || maxPrice) {
+      where.price_per_month = {}
+      if (minPrice) {
+        where.price_per_month.gte = Number(minPrice)
+      }
+      if (maxPrice) {
+        where.price_per_month.lte = Number(maxPrice)
+      }
+    }
+
+    // Get total count for pagination
+    const total = await prisma.kos.count({ where })
+
+    const kos = await prisma.kos.findMany({
+      where,
+      include: {
+        images: true,
+        facilities: true,
+        reviews: {
+          include: {
+            user: {
+              select: {
+                id: true,
+                name: true,
+                email: true,
+              },
+            },
+          },
+        },
+        user: {
+          select: {
+            id: true,
+            name: true,
+            email: true,
+            phone: true,
+          },
+        },
+      },
+      skip,
+      take: limitNum,
+      orderBy: {
+        createdAt: "desc",
+      },
+    })
+
+    return response.status(200).json({
+      status: true,
+      data: kos,
+      pagination: {
+        current_page: pageNum,
+        total_data: total,
+        total_page: Math.ceil(total / limitNum),
+        per_page: limitNum,
+      },
+      message: `Kos list for ${genderParam} retrieved successfully`,
+    })
+  } catch (error) {
+    return response.status(400).json({
+      status: false,
+      message: `Error: ${error}`,
+    })
+  }
+}

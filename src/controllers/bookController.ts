@@ -44,7 +44,7 @@ export const createBooking = async (request: Request, response: Response) => {
         user_id: Number(user_id),
         start_date: new Date(start_date),
         end_date: new Date(end_date),
-        status: "PENDING",
+        status: "pending",
       },
       include: {
         kos: true,

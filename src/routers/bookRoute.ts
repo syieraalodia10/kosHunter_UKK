@@ -19,7 +19,7 @@ app.use(express.json())
  *   post:
  *     summary: Create booking (society only)
  */
-app.post("/", [verifyToken, verifyRole(["SOCIETY"]), verifyCreateBook], createBooking)
+app.post("/", [verifyToken, verifyRole(["society"]), verifyCreateBook], createBooking)
 
 /**
  * @swagger
@@ -35,7 +35,7 @@ app.get("/user/:user_id", [verifyToken], getUserBookings)
  *   get:
  *     summary: Get owner's bookings
  */
-app.get("/owner", [verifyToken, verifyRole(["OWNER"])], getOwnerBookings)
+app.get("/owner", [verifyToken, verifyRole(["owner"])], getOwnerBookings)
 
 /**
  * @swagger
@@ -43,7 +43,7 @@ app.get("/owner", [verifyToken, verifyRole(["OWNER"])], getOwnerBookings)
  *   put:
  *     summary: Update booking status (owner only)
  */
-app.put("/:id/status", [verifyToken, verifyRole(["OWNER"]), verifyUpdateBookStatus], updateBookingStatus)
+app.put("/:id/status", [verifyToken, verifyRole(["owner"]), verifyUpdateBookStatus], updateBookingStatus)
 
 /**
  * @swagger
@@ -51,7 +51,7 @@ app.put("/:id/status", [verifyToken, verifyRole(["OWNER"]), verifyUpdateBookStat
  *   get:
  *     summary: Get transaction history (owner only)
  */
-app.get("/history", [verifyToken, verifyRole(["OWNER"])], getTransactionHistory)
+app.get("/history", [verifyToken, verifyRole(["owner"])], getTransactionHistory)
 
 /**
  * @swagger

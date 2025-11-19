@@ -11,7 +11,7 @@ const addReviewSchema = Joi.object({
 
 /** create schema for replying to a review */
 const replyReviewSchema = Joi.object({
-  reply_content: Joi.string().required(),
+  reply: Joi.string().required(),
   user: Joi.optional(),
 })
 
